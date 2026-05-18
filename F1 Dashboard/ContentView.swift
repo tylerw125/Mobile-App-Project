@@ -1,24 +1,31 @@
-//
-//  ContentView.swift
-//  F1 Dashboard
-//
-//  Created by Student on 4/30/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Best F1 Dashboard fr!")
-        }
-        .padding()
-    }
-}
+    @EnvironmentObject var apiService: F1APIService
 
-#Preview {
-    ContentView()
+    var body: some View {
+        TabView {
+            HomeView()
+                .tabItem {
+                    Label("Home", systemImage: "house.fill")
+                }
+
+            DriversView()
+                .tabItem {
+                    Label("Drivers", systemImage: "person.2.fill")
+                }
+
+            ConstructorsView()
+                .tabItem {
+                    Label("Teams", systemImage: "car.fill")
+                }
+
+            RaceCalendarView()
+                .tabItem {
+                    Label("Calendar", systemImage: "calendar")
+                }
+        }
+        .tint(F1Colors.f1Red)
+        .background(F1Colors.background)
+    }
 }
