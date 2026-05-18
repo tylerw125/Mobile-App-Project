@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - Driver Standings Response
 struct DriverStandingsResponse: Codable {
     let mrData: DriverMRData
     enum CodingKeys: String, CodingKey { case mrData = "MRData" }
@@ -34,7 +33,6 @@ struct DriverStanding: Codable, Identifiable {
     var primaryConstructor: Constructor? { constructors.first }
 }
 
-// MARK: - Constructor Standings Response
 struct ConstructorStandingsResponse: Codable {
     let mrData: ConstructorMRData
     enum CodingKeys: String, CodingKey { case mrData = "MRData" }
@@ -65,7 +63,6 @@ struct ConstructorStanding: Codable, Identifiable {
     var pointsDouble: Double { Double(points) ?? 0 }
 }
 
-// MARK: - Driver & Constructor
 struct Driver: Codable {
     let driverId: String
     let permanentNumber: String?
@@ -83,7 +80,6 @@ struct Constructor: Codable {
     let nationality: String
 }
 
-// MARK: - Race Schedule Response
 struct RaceScheduleResponse: Codable {
     let mrData: RaceMRData
     enum CodingKeys: String, CodingKey { case mrData = "MRData" }
@@ -97,6 +93,7 @@ struct RaceTable: Codable {
     let races: [Race]
     enum CodingKeys: String, CodingKey { case season, races = "Races" }
 }
+
 struct Race: Codable, Identifiable {
     var id: String { "\(season)-\(round)" }
     let season: String
@@ -112,9 +109,8 @@ struct Race: Codable, Identifiable {
     }
     var roundInt: Int { Int(round) ?? 0 }
     var raceDate: Date? {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        return formatter.date(from: date)
+        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
+        return f.date(from: date)
     }
     var isPast: Bool {
         guard let d = raceDate else { return false }
@@ -122,8 +118,7 @@ struct Race: Codable, Identifiable {
     }
     var formattedDate: String {
         guard let d = raceDate else { return date }
-        let f = DateFormatter()
-        f.dateFormat = "MMM d, yyyy"
+        let f = DateFormatter(); f.dateFormat = "MMM d, yyyy"
         return f.string(from: d)
     }
 }
@@ -143,7 +138,6 @@ struct CircuitLocation: Codable {
     var flag: String { F1Flags.flag(for: country) }
 }
 
-// MARK: - Race Results Response
 struct RaceResultsResponse: Codable {
     let mrData: ResultsMRData
     enum CodingKeys: String, CodingKey { case mrData = "MRData" }
@@ -183,12 +177,84 @@ struct RaceResult: Codable, Identifiable {
     var positionInt: Int { Int(position) ?? 99 }
     var isFastestLap: Bool { fastestLap?.rank == "1" }
 }
-struct RaceTime: Codable {
-    let time: String
-}
+struct RaceTime: Codable { let time: String }
 struct FastestLap: Codable {
     let rank: String
     let lap: String
     let time: RaceTime
     enum CodingKeys: String, CodingKey { case rank, lap, time = "Time" }
+}
+
+struct HypRaceSeasonItem: Codable {
+    let id: String
+    let year: Int
+    let status: String
+}
+
+struct HypRaceGrandPrix: Codable {
+    let id: String
+    let name: String?
+    let round: Int?
+    let startDate: String?
+    let endDate: String?
+    let schedule: [HypRaceScheduleEntry]?
+    let circuit: HypRaceCircuitItem?
+}
+
+struct HypRaceScheduleEntry: Codable {
+    let id: String
+    let type: String
+    let startDate: String?
+    let endDate: String?
+}
+
+struct HypRaceCircuitItem: Codable {
+    let id: String?
+    let name: String?
+    let location: String?
+    let country: String?
+}
+
+struct HypRaceDriverStandingItem: Codable {
+    let id: String?
+    let position: Int?
+    let points: Double?
+    let wins: Int?
+    let driver: HypRaceDriverItem?
+    let team: HypRaceTeamItem?
+}
+
+struct HypRaceDriverItem: Codable {
+    let id: String?
+    let firstName: String?
+    let lastName: String?
+    let number: Int?
+    let abbreviation: String?
+    let nationality: String?
+}
+
+struct HypRaceConstructorStandingItem: Codable {
+    let id: String?
+    let position: Int?
+    let points: Double?
+    let wins: Int?
+    let team: HypRaceTeamItem?
+}
+
+struct HypRaceTeamItem: Codable {
+    let id: String?
+    let name: String?
+    let nationality: String?
+}
+
+struct HypRaceResultItem: Codable {
+    let id: String?
+    let position: Int?
+    let points: Double?
+    let laps: Int?
+    let status: String?
+    let time: String?
+    let fastestLapRank: Int?
+    let driver: HypRaceDriverItem?
+    let team: HypRaceTeamItem?
 }
